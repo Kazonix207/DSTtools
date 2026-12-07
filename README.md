@@ -71,7 +71,7 @@ curl -fsSL https://raw.githubusercontent.com/Kazonix207/DSTtools/main/uninstall.
 
 This removes the `dstt` binary (and its PATH entry when the install folder ends up empty). Your worlds and the `*_backup_*` folders created by dstt are **not** deleted. If you used `go install`, delete `dstt` from `$(go env GOPATH)/bin`.
 
-## Usage / استفاده
+## Usage 
 
 ```
 dstt convert online              # offline world -> online world
