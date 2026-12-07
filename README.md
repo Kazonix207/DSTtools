@@ -1,11 +1,10 @@
 # dstt — Don't Starve Together Tools
 
 A small command-line tool that converts a **Don't Starve Together** world between **offline** and **online** mode, while keeping your save and character.
-ابزار خط فرمان برای تبدیل ورد Don't Starve Together از **آفلاین به آنلاین** و برعکس، بدون از دست رفتن سیو.
 
 Supports `Master` and `Caves` shards. Works on Windows, Linux and macOS.
 
-## Install / نصب
+## Install 
 
 ### Option 1: clone and install (builds from source, needs [Go](https://go.dev/dl/))
 
@@ -48,7 +47,7 @@ The installer puts `dstt` in `%LOCALAPPDATA%\dstt` (Windows) or `~/.local/bin` (
 
 The tool updates itself from GitHub. If GitHub is unreachable it only shows a yellow warning and keeps working.
 
-### Uninstall / حذف
+### Uninstall 
 
 From the cloned repo:
 
@@ -101,7 +100,7 @@ dstt help
 
 An automatic backup `<world>_backup_<date>` is created in the same account folder before any change.
 
-## Build / ساخت
+## Build 
 
 ```
 go mod tidy
