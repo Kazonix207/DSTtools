@@ -77,6 +77,10 @@ This removes the `dstt` binary (and its PATH entry when the install folder ends 
 dstt convert online              # offline world -> online world
 dstt convert offline             # online world  -> offline world
 dstt convert online --dry-run    # preview only, nothing is changed
+dstt list All                    # all worlds with all their information
+dstt list UserId                 # all user-id folders + the character in each
+dstt change UserId Cluster_1 OldUserId NewUserId   # rename a user-id folder
+dstt --update                    # check GitHub and update dstt right now
 dstt version
 dstt help
 ```
@@ -91,6 +95,44 @@ dstt help
 6. Start the game and load the converted world.
 
 `dstt convert offline` works the same way, but the second world you create must be an **offline** one.
+
+### List folder names: `dstt list`
+
+Not sure which folder is which? Run one of:
+
+```
+dstt list All       # all worlds with all their information
+dstt list UserId    # all user-id folders
+```
+
+They print every account folder, every world folder (`Cluster_1`, `Cluster_2`, ...) with its mode (online/offline) and world name, and the user-id folders inside each shard (`KU_xxxx` for online, `OU_xxxx` for offline) with the **character name written next to each one**, so you can copy the right names into the other commands without guessing. `list All` also shows the session id, game mode, max players and pvp.
+
+```
+Account folder: 639025068
+
+  World folder:  Cluster_1   [offline]   "My offline world"
+    Master:
+      User ID folder:  OU_1111   ->   Wickerbottom
+
+  World folder:  Cluster_2   [online]   "My online world"
+    Master:
+      User ID folder:  KU_abcd1234   ->   Willow
+```
+
+The same character names are also shown during `dstt convert online/offline`. Nothing is modified by `dstt list`. Characters that are not part of the base game (mods) are shown by their internal name.
+
+### Rename a user id: `dstt change UserId`
+
+```
+dstt change UserId <world folder> <old user id> <new user id> [--dry-run]
+dstt change UserId Cluster_1 OU_1111 KU_abcd1234
+```
+
+Renames the user-id folder in `<shard>/save/session/<newest session>/` for `Master` and `Caves` of that world. A backup `<world>_backup_<date>` is created first; use `--dry-run` to preview. Close the game before running it.
+
+### Update: `dstt --update`
+
+`dstt --update` checks GitHub and installs the newest release immediately (the tool still checks automatically before `convert`). If GitHub is unreachable, it tells you and exits without changing anything.
 
 ### What it changes
 

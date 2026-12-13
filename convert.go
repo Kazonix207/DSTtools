@@ -148,7 +148,7 @@ func sessionUserFolder(cluster, shard string) (parent, name string, err error) {
 	}
 	warn("Multiple folders found in %s:", parent)
 	for i, u := range users {
-		fmt.Printf("  %d) %s\n", i+1, u.Name())
+		fmt.Printf("  %d) %s  ->  %s\n", i+1, u.Name(), characterLabel(characterOf(filepath.Join(parent, u.Name()))))
 	}
 	n, _ := strconv.Atoi(ask("Choose number:"))
 	if n < 1 || n > len(users) {
@@ -215,6 +215,7 @@ func runConvert(toOnline, dry bool) {
 	fmt.Println()
 
 	info("In game: Manage World -> Open World Folder, then copy the name of the world folder.")
+	info("Tip: run 'dstt list All' to list all world / user-id folder names with their character.")
 	srcName := ask("World folder name to convert (e.g. Cluster_1):")
 	if !validName(srcName) {
 		die("Invalid folder name.")
@@ -275,7 +276,7 @@ func runConvert(toOnline, dry bool) {
 	var ready []shardPlan
 	for _, pl := range plans {
 		parent, user, e1 := sessionUserFolder(srcDir, pl.shard)
-		_, refUser, e2 := sessionUserFolder(refDir, pl.shard)
+		refParent, refUser, e2 := sessionUserFolder(refDir, pl.shard)
 		if e1 != nil || e2 != nil {
 			msg := e1
 			if msg == nil {
@@ -288,7 +289,13 @@ func runConvert(toOnline, dry bool) {
 			continue
 		}
 		pl.parent, pl.user, pl.refUser = parent, user, refUser
-		ok("%s: %s -> %s", pl.shard, user, refUser)
+		char := characterOf(filepath.Join(parent, user))
+		refChar := characterOf(filepath.Join(refParent, refUser))
+		ok("%s: %s (%s) -> %s (%s)", pl.shard, user, characterLabel(char), refUser, characterLabel(refChar))
+		if char != "" && refChar != "" && char != refChar {
+			warn("%s: the two worlds use different characters (%s vs %s). Use the SAME character in both.",
+				pl.shard, characterLabel(char), characterLabel(refChar))
+		}
 		ready = append(ready, pl)
 	}
 	plans = ready
